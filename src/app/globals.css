@@ -1,0 +1,588 @@
+@import 'tailwindcss';
+
+/*
+ * Design token Singgah (PRD bagian 5). Warna tema (--ac, --u, --lt, dan seterusnya)
+ * dihitung di server dari site.theme lalu dipasang sebagai style di <html>.
+ */
+@theme {
+  --color-white: #ffffff;
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  --color-meta: #64748b;
+  --color-slate: #334155;
+  --color-line: #e2e6ea;
+  --color-line-strong: #cbd2d9;
+  --color-rule: #d5dbe1;
+  --color-cell-line: #e8ebee;
+  --color-calc: #f5f6f8;
+  --color-error: #b91c1c;
+  --color-holiday: #dc2626;
+  --color-legend-weekday: #94a3b8;
+  --color-photo: #dce1e6;
+  --color-hero: #a9b3bc;
+  --color-past: #a3acb8;
+  --color-full: #8a96a3;
+  --color-disabled: #e9ecef;
+
+  /* Warna tema dari CSS variable. */
+  --color-ac: var(--ac);
+  --color-hi: var(--hi);
+  --color-tint-ink: var(--ink);
+  --color-tint-ink2: var(--ink2);
+  --color-soft: var(--soft);
+  --color-u: var(--u);
+  --color-u2: var(--u2);
+  --color-um: var(--um);
+  --color-us: var(--us);
+  --color-ud: var(--ud);
+  --color-ul: var(--ul);
+  --color-uo: var(--uo);
+  --color-uh: var(--uh);
+  --color-lt: var(--lt);
+  --color-lt2: var(--lt2);
+
+  --radius-pill: 999px;
+  --radius-header: 36px;
+  --radius-modal: 28px;
+  --radius-xl: 24px;
+  --radius-lg: 20px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
+  --radius-xs: 10px;
+
+  --shadow-modal: 0 40px 80px -40px rgba(15, 23, 42, 0.6);
+  --shadow-card: 0 30px 60px -36px rgba(15, 23, 42, 0.45);
+  --shadow-bar: 0 -12px 24px -18px rgba(15, 23, 42, 0.4);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-pjs), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+/* ---------- Dasar ---------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: #fff;
+}
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+[id] {
+  scroll-margin-top: 104px;
+}
+@media (min-width: 1024px) {
+  [id] {
+    scroll-margin-top: 120px;
+  }
+}
+/* Ruang untuk bar bawah HP supaya footer tidak tertutup. */
+@media (max-width: 1023.98px) {
+  body {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+}
+/* Kunci scroll saat modal atau menu terbuka; lebar scrollbar dikompensasi lewat --sbw. */
+html.scroll-locked {
+  overflow: hidden;
+}
+html.scroll-locked body {
+  padding-right: var(--sbw, 0px);
+}
+
+}
+
+/* ---------- Utilitas ---------- */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1280px;
+  padding-inline: 20px;
+  @media (min-width: 640px) {
+    padding-inline: 32px;
+  }
+}
+@utility sr-only-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@layer components {
+/* Eyebrow pill bergaris dengan titik aksen. */
+.eb {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+  font: 600 11px/1 var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.eb::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ac);
+}
+@media (min-width: 1024px) {
+  .eb {
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+  .eb::before {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* Heading section. */
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+@media (min-width: 1024px) {
+  .h2 {
+    font-size: 44px;
+    line-height: 1.08;
+  }
+}
+.lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-body);
+}
+@media (min-width: 1024px) {
+  .lead {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--bb);
+  color: var(--bf);
+  border: var(--bd);
+  box-shadow: var(--bs);
+  -webkit-backdrop-filter: var(--bblur);
+  backdrop-filter: var(--bblur);
+  text-shadow: var(--bts);
+  transition:
+    filter 150ms ease,
+    background-color 150ms ease;
+}
+.btn:hover {
+  filter: brightness(1.06);
+}
+@media (min-width: 1024px) {
+  .btn {
+    min-height: 48px;
+    font-size: 15px;
+  }
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  background: #fff;
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-line-strong);
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.btn-outline:hover {
+  border-color: var(--color-ink);
+}
+.btn-outline-dark {
+  background: transparent;
+  color: #fff;
+  border-color: var(--uo);
+}
+.btn-outline-dark:hover {
+  border-color: #fff;
+}
+@media (min-width: 1024px) {
+  .btn-outline {
+    min-height: 48px;
+  }
+}
+
+/* Resep kaca. Browser tanpa backdrop-filter mendapat latar lebih pekat. */
+.glass {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)),
+    rgba(15, 23, 42, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  color: #fff;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .hdr-pill.is-dark,
+  .mn {
+    background: rgba(15, 23, 42, 0.72) !important;
+  }
+}
+
+/* Tombol bulat berlabel: label melebar saat hover atau fokus (desktop). */
+.xbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+.xl {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-columns 340ms var(--ease-out-expo),
+    opacity 200ms ease,
+    margin 340ms var(--ease-out-expo);
+}
+.xl > span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.xbtn:hover .xl,
+.xbtn:focus-visible .xl {
+  grid-template-columns: 1fr;
+  opacity: 1;
+  margin-right: 10px;
+}
+@media (hover: none), (max-width: 768px) {
+  .xl {
+    grid-template-columns: 1fr;
+    opacity: 1;
+    margin-right: 10px;
+  }
+}
+
+/* Chip lompat. */
+.chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--lt);
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.chip:hover {
+  background: var(--lt2);
+}
+@media (min-width: 1024px) {
+  .chip {
+    padding: 0 18px;
+    font-size: 15px;
+  }
+}
+
+/* Link panel menu: titik aksen muncul di kiri saat hover atau fokus. */
+.menu-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #fff;
+  text-decoration: none;
+}
+.menu-link::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--ac);
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-std);
+}
+.menu-link:focus-visible::before,
+.menu-link[aria-current='page']::before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .menu-link:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Logo All Fill Dev sebagai mask, warna mengikuti currentColor. */
+.afd-logo-mark {
+  display: block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url('/brand/allfilldev-logo.png') center / contain no-repeat;
+  mask: url('/brand/allfilldev-logo.png') center / contain no-repeat;
+}
+
+/* Foto: latar abu sebelum termuat. */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-photo);
+}
+
+/* Slider HP (scroll-snap). */
+.slider {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.slider::-webkit-scrollbar {
+  display: none;
+}
+.slider > * {
+  scroll-snap-align: start;
+}
+
+/* ---------- Reveal (kelas awal dipasang oleh JS, konten tetap terlihat tanpa JS) ---------- */
+.rv-init {
+  transform: translate3d(0, 40px, 0);
+  opacity: 0;
+  transition:
+    transform 850ms var(--ease-out-expo),
+    opacity 420ms ease-out;
+}
+@media (min-width: 1024px) {
+  .rv-init {
+    transform: translate3d(0, 105%, 0);
+    clip-path: inset(-0.3em -0.3em 105% -0.3em);
+    transition:
+      transform 850ms var(--ease-out-expo),
+      clip-path 850ms var(--ease-out-expo),
+      opacity 420ms ease-out;
+  }
+}
+.rv-init.rv-in {
+  transform: none;
+  clip-path: inset(-0.3em);
+  opacity: 1;
+}
+.rv-init[data-reveal='2'] {
+  transition-delay: 120ms;
+}
+
+/* ---------- Slideshow hero ---------- */
+.hero-slide {
+  transition-property: opacity;
+  transition-timing-function: ease-in-out;
+}
+@keyframes kb {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+/* Zoom pelan berjalan selama slide tampil dan saat crossfade keluar, lalu diulang di putaran berikutnya. */
+.hero-slide.is-active img,
+.hero-slide.is-leaving img {
+  animation: kb var(--kb-dur, 9s) linear forwards;
+}
+/* Overlay hitam tipis yang menebal ke bawah. */
+.hero-fade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.18) 40%, rgba(0, 0, 0, 0.72) 100%);
+}
+@media (min-width: 1024px) {
+  .hero-fade {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.1) 35%, rgba(0, 0, 0, 0.62) 100%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 60%);
+  }
+}
+
+/* ---------- Marquee ---------- */
+@keyframes mq {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+.mq {
+  display: flex;
+  width: max-content;
+  animation: mq 36s linear infinite;
+}
+@media (min-width: 1024px) {
+  .mq {
+    animation-duration: 40s;
+  }
+}
+
+/* ---------- Word fill ---------- */
+.wd {
+  position: relative;
+  color: rgba(15, 23, 42, 0.22);
+}
+.wf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-ink);
+  white-space: pre;
+  opacity: 0;
+}
+html:not(.js) .wf {
+  opacity: 1;
+}
+
+/* ---------- Kolase galeri ---------- */
+.sc-f {
+  transform-origin: top left;
+}
+html.js .sc-f.is-anim {
+  will-change: transform;
+}
+.sc-c {
+  transition: opacity 300ms ease;
+}
+
+/* ---------- WhatsApp ring (ShowcaseCTA) ---------- */
+@keyframes wa-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+.wa-ring {
+  animation: wa-ring 1.8s ease-out infinite;
+}
+
+/* ---------- FAQ ---------- */
+details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-icon::before {
+  content: '+';
+}
+details[open] .faq-icon::before {
+  content: '−';
+}
+@supports (interpolate-size: allow-keywords) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 250ms ease,
+      content-visibility 250ms allow-discrete;
+  }
+  .faq[open]::details-content {
+    height: auto;
+  }
+}
+
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mq,
+  .wa-ring,
+  .hero-slide img {
+    animation: none !important;
+  }
+  .rv-init {
+    transform: none;
+    clip-path: none;
+    opacity: 1;
+    transition: none;
+  }
+  .wf {
+    opacity: 1 !important;
+  }
+  .xl,
+  .sc-c,
+  .faq::details-content {
+    transition: none !important;
+  }
+  .motion-instant,
+  .motion-instant * {
+    transition: none !important;
+  }
+}
