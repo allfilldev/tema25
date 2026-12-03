@@ -4,8 +4,13 @@ import type { AnchorHTMLAttributes } from 'react'
 import type { UnitId } from '@/content/types'
 import { useBooking } from './BookingProvider'
 
-/** Memuat kode kalender lebih awal saat link disentuh, supaya modal langsung siap. */
-export const prefetchCalendar = () => void import('./BookingCalendar')
+/**
+ * Memuat kode kalender lebih awal saat link disentuh, supaya modal langsung siap.
+ * Kegagalan diabaikan: ini hanya prefetch, modal memuat ulang chunk saat benar-benar dibuka.
+ */
+export const prefetchCalendar = () => {
+  import('./BookingCalendar').catch(() => {})
+}
 
 type Props = { unit?: UnitId } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>
 

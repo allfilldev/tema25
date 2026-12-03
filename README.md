@@ -37,7 +37,7 @@ Semua teks yang tampil ada di `src/content`. Komponen section tidak berisi teks 
 | `booking.ts`  | Jam check-in/out, malam weekend, musim ramai, minimal malam, tamu tambahan, DP, potongan, tanggal penuh |
 | `holidays.ts` | Libur nasional (harga weekend + titik merah di kalender)                                             |
 | `home.ts`     | Teks section Beranda, mode latar hero (video atau slideshow), gambar slideshow, posisi kolase galeri, kartu info penting                                       |
-| `info.ts`     | Fasilitas, lokasi, wisata terdekat, langkah booking, aturan menginap                                 |
+| `info.ts`     | Fasilitas, lokasi, wisata terdekat, Google Maps (`location.map.query`: nama tempat, alamat, atau "lat,lng"), langkah booking, aturan menginap |
 | `faq.ts`      | Pertanyaan dan jawaban                                                                               |
 | `pages.ts`    | Pembuka, catatan harga, dan CTA halaman Unit dan Info                                                |
 | `reviews.ts`  | Ulasan tamu                                                                                          |

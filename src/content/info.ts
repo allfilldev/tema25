@@ -76,16 +76,15 @@ export const info = {
         { name: 'Alun-alun Lembang', time: '20 mnt' },
       ] satisfies { name: string; nameShort?: string; time: string; hp?: boolean }[],
     },
+    /**
+     * Google Maps. `query` = nama tempat, alamat, atau koordinat "lat,lng" yang dicari Google Maps.
+     * Untuk klien asli, isi dengan nama bisnis di Google Maps atau alamat lengkap supaya pin tepat.
+     */
     map: {
-      label: 'Peta ilustrasi area Cikole, Lembang, dengan posisi Singgah dan wisata terdekat',
-      places: {
-        tangkuban: 'Tangkuban Parahu',
-        orchid: 'Orchid Forest Cikole',
-        farmhouse: 'Farmhouse',
-        floating: 'Floating Market',
-        lembang: 'Lembang kota',
-        toll: 'ke Tol Pasteur, ±24 km',
-      },
+      query: 'Cikole, Lembang, Kabupaten Bandung Barat, Jawa Barat',
+      zoom: 13,
+      title: 'Peta Google Maps area Cikole, Lembang',
+      openLabel: 'Buka di Google Maps',
     },
   },
   steps: {

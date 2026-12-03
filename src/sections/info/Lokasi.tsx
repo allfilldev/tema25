@@ -1,8 +1,8 @@
 import { Eyebrow } from '@/components/Eyebrow'
 import { info } from '@/content/info'
-import { AreaMap } from './AreaMap'
+import { LocationMap } from './LocationMap'
 
-/** Lokasi dan akses: peta ilustrasi, daftar jarak dan kendaraan, wisata terdekat (PRD 3.4 no. 3). */
+/** Lokasi dan akses: Google Maps, daftar jarak dan kendaraan, wisata terdekat (PRD 3.4 no. 3). */
 export function Lokasi() {
   const l = info.location
   const hpNearby = l.nearby.items
@@ -16,8 +16,8 @@ export function Lokasi() {
           <Eyebrow>{l.eyebrow}</Eyebrow>
           <h2 className="h2">{l.title.short}</h2>
         </div>
-        <div className="min-w-0 overflow-hidden rounded-[18px] bg-white lg:flex-[1_1_520px] lg:rounded-[24px] lg:border lg:border-line">
-          <AreaMap />
+        <div className="min-w-0 overflow-hidden rounded-[18px] border border-line bg-white lg:flex-[1_1_520px] lg:rounded-[24px]">
+          <LocationMap />
         </div>
         <div className="flex min-w-0 flex-col gap-6 lg:flex-[1_1_480px]">
           <div className="hidden flex-col gap-3.5 lg:flex">
