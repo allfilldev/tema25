@@ -1,27 +1,27 @@
 import type { Metadata } from 'next'
-import { home } from '@/content/home'
 import { seo } from '@/content/ui'
 import { pageMetadata } from '@/lib/metadata'
-import { Galeri } from '@/sections/home/Galeri'
-import { Hero } from '@/sections/home/Hero'
-import { InfoPenting } from '@/sections/home/InfoPenting'
-import { Tentang } from '@/sections/home/Tentang'
-import { Ulasan } from '@/sections/home/Ulasan'
-import { UnitCards } from '@/sections/home/UnitCards'
-import { CtaSection } from '@/sections/shared/CtaSection'
+import { BookingRequest } from '@/sections/home/BookingRequest'
+import { FaqHome } from '@/sections/home/FaqHome'
+import { GallerySlider } from '@/sections/home/GallerySlider'
+import { HeroSplit } from '@/sections/home/HeroSplit'
+import { ReviewGrid } from '@/sections/home/ReviewGrid'
+import { StatementBand } from '@/sections/home/StatementBand'
+import { UnitRows } from '@/sections/home/UnitRows'
 
 export const metadata: Metadata = pageMetadata({ ...seo.home, path: '/' })
 
+/** Beranda versi Ruang (Opsi C): hero split, bar booking, unit bernomor, band foto, galeri, ulasan, FAQ, form booking. */
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Tentang />
-      <UnitCards />
-      <Galeri />
-      <Ulasan />
-      <InfoPenting />
-      <CtaSection title={home.cta.title} lead={home.cta.lead} photo={home.cta.photo} />
+      <HeroSplit />
+      <UnitRows />
+      <StatementBand />
+      <GallerySlider />
+      <ReviewGrid />
+      <FaqHome />
+      <BookingRequest />
     </>
   )
 }

@@ -7,10 +7,10 @@ type Props = { eyebrow: string; title: string; lead: Short; jumpLabel: string; c
 /** Pembuka halaman Unit dan Info: eyebrow, H1, lead, chip lompat. */
 export function PageIntro({ eyebrow, title, lead, jumpLabel, chips }: Props) {
   return (
-    <section className="pt-[120px] pb-7 lg:pt-[184px] lg:pb-16">
+    <section className="pt-12 pb-7 lg:pt-24 lg:pb-16">
       <div className="wrap flex flex-col gap-4 lg:gap-[22px]">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="m-0 max-w-[920px] font-display text-[40px] leading-[1.04] font-extrabold tracking-[-0.04em] lg:text-[72px] lg:leading-none">
+        <h1 className="m-0 max-w-[920px] font-display text-[40px] leading-[1.02] font-medium tracking-[-0.04em] lg:text-[80px] lg:leading-[0.98]">
           {title}
         </h1>
         <p className="m-0 max-w-[560px] text-[15px] leading-[1.55] text-body lg:text-[17px] lg:leading-[1.6]">

@@ -6,20 +6,20 @@
  */
 @theme {
   --color-white: #ffffff;
-  --color-ink: #0f172a;
-  --color-body: #475569;
-  --color-meta: #64748b;
-  --color-slate: #334155;
-  --color-line: #e2e6ea;
-  --color-line-strong: #cbd2d9;
-  --color-rule: #d5dbe1;
-  --color-cell-line: #e8ebee;
-  --color-calc: #f5f6f8;
+  --color-ink: #141414;
+  --color-body: #5c5c5c;
+  --color-meta: #6e6e6e;
+  --color-slate: #333333;
+  --color-line: #e3e3e3;
+  --color-line-strong: #cfcfcf;
+  --color-rule: #d6d6d6;
+  --color-cell-line: #e8e8e8;
+  --color-calc: #f5f5f5;
   --color-error: #b91c1c;
   --color-holiday: #dc2626;
   --color-legend-weekday: #94a3b8;
-  --color-photo: #dce1e6;
-  --color-hero: #a9b3bc;
+  --color-photo: #e2e2e2;
+  --color-hero: #b0b0b0;
   --color-past: #a3acb8;
   --color-full: #8a96a3;
   --color-disabled: #e9ecef;
@@ -41,26 +41,30 @@
   --color-lt: var(--lt);
   --color-lt2: var(--lt2);
 
-  --radius-pill: 999px;
-  --radius-header: 36px;
-  --radius-modal: 28px;
-  --radius-xl: 24px;
-  --radius-lg: 20px;
-  --radius-md: 18px;
-  --radius-sm: 14px;
-  --radius-xs: 10px;
+  /* Desain tajam: semua sudut 0 (lihat aturan global di bawah). */
+  --radius-pill: 0;
+  --radius-header: 0;
+  --radius-modal: 0;
+  --radius-xl: 0;
+  --radius-lg: 0;
+  --radius-md: 0;
+  --radius-sm: 0;
+  --radius-xs: 0;
 
-  --shadow-modal: 0 40px 80px -40px rgba(15, 23, 42, 0.6);
-  --shadow-card: 0 30px 60px -36px rgba(15, 23, 42, 0.45);
-  --shadow-bar: 0 -12px 24px -18px rgba(15, 23, 42, 0.4);
+  --font-weight-extrabold: 600;
+
+  --shadow-modal: 0 40px 80px -40px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 30px 60px -36px rgba(0, 0, 0, 0.4);
+  --shadow-bar: 0 -12px 24px -18px rgba(0, 0, 0, 0.35);
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @theme inline {
-  --font-display: var(--font-pjs), system-ui, sans-serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-dms), system-ui, sans-serif;
+  --font-sans: var(--font-dms), system-ui, sans-serif;
+  --font-mono: var(--font-dmm), ui-monospace, monospace;
 }
 
 @layer base {
@@ -102,6 +106,20 @@ html.scroll-locked {
 html.scroll-locked body {
   padding-right: var(--sbw, 0px);
 }
+/* Desain tajam: tidak ada sudut membulat di seluruh situs. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+/* Pengecualian: CTA WhatsApp melayang tetap pill, standar semua tema All Fill Dev. */
+.keep-round {
+  border-radius: 9999px !important;
+}
+::selection {
+  background: var(--ac);
+  color: #fff;
+}
 
 }
 
@@ -125,55 +143,50 @@ html.scroll-locked body {
 }
 
 @layer components {
-/* Eyebrow pill bergaris dengan titik aksen. */
+/* Eyebrow: label mono uppercase dengan kotak aksen kecil. */
 .eb {
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
   width: max-content;
   margin: 0;
-  padding: 7px 12px;
-  border: 1px solid var(--color-ink);
-  border-radius: 999px;
-  font: 600 11px/1 var(--font-sans);
-  letter-spacing: 0.1em;
+  font: 400 12px/1 var(--font-mono);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-ink);
 }
 .eb::before {
   content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+  width: 7px;
+  height: 7px;
   background: var(--ac);
 }
-@media (min-width: 1024px) {
-  .eb {
-    gap: 8px;
-    padding: 8px 14px;
-    font-size: 12px;
-  }
-  .eb::before {
-    width: 7px;
-    height: 7px;
-  }
+
+/* Label mono kecil (spesifikasi, penomoran, nav). */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* Heading section. */
 .h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 28px;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   color: var(--color-ink);
 }
 @media (min-width: 1024px) {
   .h2 {
-    font-size: 44px;
-    line-height: 1.08;
+    font-size: 56px;
+    line-height: 1;
   }
 }
 .lead {
@@ -196,10 +209,9 @@ html.scroll-locked body {
   justify-content: center;
   gap: 8px;
   min-height: 52px;
-  padding: 0 22px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 16px;
+  padding: 0 24px;
+  font-weight: 500;
+  font-size: 15px;
   text-decoration: none;
   white-space: nowrap;
   background: var(--bb);
@@ -214,7 +226,12 @@ html.scroll-locked body {
     background-color 150ms ease;
 }
 .btn:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.18);
+}
+/* Tombol hitam (header, bar booking). */
+.btn-ink {
+  --bb: var(--color-ink);
+  --bf: #fff;
 }
 @media (min-width: 1024px) {
   .btn {
@@ -228,9 +245,8 @@ html.scroll-locked body {
   justify-content: center;
   gap: 8px;
   min-height: 52px;
-  padding: 0 22px;
-  border-radius: 999px;
-  font-weight: 600;
+  padding: 0 24px;
+  font-weight: 500;
   font-size: 15px;
   text-decoration: none;
   background: #fff;
@@ -510,6 +526,228 @@ html.js .sc-f.is-anim {
   transition: opacity 300ms ease;
 }
 
+
+/* ---------- Beranda Ruang: animasi ringan (CSS, tanpa library) ---------- */
+@keyframes wipe-l {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-wipe {
+  animation: wipe-l 1.15s var(--ease-out-expo) both;
+}
+.hero-wipe img {
+  animation: settle 1.8s var(--ease-out-expo) both;
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.hero-line > span {
+  display: block;
+  animation: rise 1s var(--ease-out-expo) both;
+}
+.hero-line + .hero-line > span {
+  animation-delay: 90ms;
+}
+.fade-late {
+  animation: fade-up 0.9s var(--ease-out-expo) 0.55s both;
+}
+
+/* Link nav: garis tipis tumbuh dari kiri. */
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.nav-link:hover::after,
+.nav-link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+/* Baris unit bernomor: garis memanjang, nomor menggelap, foto melebar (desktop). */
+.urow {
+  position: relative;
+}
+.urow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.urow:hover::after,
+.urow[data-active='true']::after {
+  transform: scaleX(1);
+}
+.urow-num {
+  color: #d4d4d4;
+  transition: color 0.4s ease;
+}
+.urow:hover .urow-num,
+.urow[data-active='true'] .urow-num {
+  color: var(--color-ink);
+}
+@media (min-width: 1024px) {
+  .urow-img {
+    width: 160px;
+    height: 200px;
+    transition:
+      width 0.8s var(--ease-out-expo),
+      height 0.8s var(--ease-out-expo);
+  }
+  .urow[data-active='true'] .urow-img {
+    width: 420px;
+    height: 300px;
+  }
+}
+
+/* Foto ulasan dan galeri: zoom pelan saat hover. */
+.zoom-hover img {
+  transition: transform 1.1s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .zoom-hover:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* Band pernyataan: foto mengecil pelan saat discroll (browser yang mendukung scroll-driven animation). */
+@supports (animation-timeline: view()) {
+  @keyframes band-zoom {
+    from {
+      transform: scale(1.18);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  .band-zoom img {
+    animation: band-zoom linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 70%;
+  }
+}
+
+/* Slider galeri: item aktif membesar, track bergeser. */
+.gs {
+  /* Foto sebelum foto aktif tidak mengintip di tepi kiri; sisi kanan tetap terbuka sampai layar. */
+  clip-path: inset(-1px -100vw -1px 0);
+  --w: 42vw;
+  --h: 54vw;
+  --wa: 78vw;
+  --ha: 96vw;
+  --gap: 12px;
+}
+@media (min-width: 1024px) {
+  .gs {
+    --w: 340px;
+    --h: 400px;
+    --wa: 760px;
+    --ha: 540px;
+    --gap: 20px;
+  }
+}
+.gs-track {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap);
+  transform: translate3d(calc(var(--i) * -1 * (var(--w) + var(--gap))), 0, 0);
+  transition: transform 0.85s var(--ease-out-expo);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.gs-track:active {
+  cursor: grabbing;
+}
+.gs-item {
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  transition:
+    width 0.85s var(--ease-out-expo),
+    height 0.85s var(--ease-out-expo);
+}
+.gs-item[data-active='true'] {
+  width: var(--wa);
+  height: var(--ha);
+}
+/* Lompatan diam-diam antar salinan saat loop: tanpa transisi. */
+.gs-jump .gs-track,
+.gs-jump .gs-item {
+  transition: none !important;
+}
+.gs-item img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Input form tajam di latar putih. */
+.field {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line-strong);
+  background: #fff;
+  color: var(--color-ink);
+  font: 400 15px/1.2 var(--font-sans);
+  transition: border-color 150ms ease;
+}
+.field:hover,
+.field:focus {
+  border-color: var(--color-ink);
+  outline: none;
+}
+
 /* ---------- WhatsApp ring (ShowcaseCTA) ---------- */
 @keyframes wa-ring {
   0% {
@@ -564,8 +802,19 @@ details[open] .faq-icon::before {
   }
   .mq,
   .wa-ring,
-  .hero-slide img {
+  .hero-slide img,
+  .hero-wipe,
+  .hero-wipe img,
+  .hero-line > span,
+  .fade-late,
+  .band-zoom img {
     animation: none !important;
+  }
+  .urow-img,
+  .gs-track,
+  .gs-item,
+  .zoom-hover img {
+    transition: none !important;
   }
   .rv-init {
     transform: none;

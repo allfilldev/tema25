@@ -35,7 +35,7 @@ const BookingCalendar = dynamic(() => import('./BookingCalendar').then((m) => m.
  * Tetap terpasang setelah pertama dibuka supaya isian kalender tersimpan.
  */
 export function BookingModal() {
-  const { isOpen, close, requestedUnit, openSeq } = useBooking()
+  const { isOpen, close, requestedUnit, requestedGuests, openSeq } = useBooking()
   const desktop = useMediaQuery(DESKTOP, true)
   const [mounted, setMounted] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
@@ -134,7 +134,7 @@ export function BookingModal() {
           }
         >
           <div className={desktop ? '' : 'mx-auto max-w-[640px]'}>
-            <BookingCalendar layout={desktop ? 'wide' : 'stack'} requestedUnit={requestedUnit} openSeq={openSeq} />
+            <BookingCalendar layout={desktop ? 'wide' : 'stack'} requestedUnit={requestedUnit} requestedGuests={requestedGuests} openSeq={openSeq} />
           </div>
         </div>
       </div>

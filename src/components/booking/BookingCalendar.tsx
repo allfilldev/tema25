@@ -16,18 +16,19 @@ import { useBookingState } from './useBookingState'
 type Props = {
   layout: 'wide' | 'stack'
   requestedUnit: UnitId | null
+  requestedGuests?: number | null
   openSeq: number
 }
 
 /** Kalender booking: tab unit, tanggal, tamu, ringkasan biaya (PRD 4.2 sampai 4.5). */
-export function BookingCalendar({ layout, requestedUnit, openSeq }: Props) {
+export function BookingCalendar({ layout, requestedUnit, requestedGuests = null, openSeq }: Props) {
   const s = useBookingState(requestedUnit ?? booking.defaultUnit)
   const { selectUnit } = s
 
   // Modal dibuka dengan unit tertentu (#booking-kabut): pilih unit itu.
   useEffect(() => {
-    if (requestedUnit) selectUnit(requestedUnit)
-  }, [openSeq, requestedUnit, selectUnit])
+    if (requestedUnit) selectUnit(requestedUnit, requestedGuests)
+  }, [openSeq, requestedUnit, requestedGuests, selectUnit])
 
   const wide = layout === 'wide'
 

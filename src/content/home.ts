@@ -6,9 +6,13 @@ import type { Photo, Short } from './types'
 export const home = {
   hero: {
     eyebrow: 'Cikole, Lembang',
-    title: 'Bangun di atas kabut Lembang.',
+    title: 'Tiga rumah di hutan pinus.',
+    /** Foto besar kanan dan foto kecil kiri (hero split). */
+    main: photos.unitPinus,
+    inset: photos.kabutPagi,
+    climate: ['±17°C', 'udara pagi'],
     lead: {
-      text: 'Villa, homestay, dan kabin di satu lahan. Booking langsung ke pemilik.',
+      text: 'Villa, homestay, dan kabin di Cikole, Lembang. Booking langsung ke pemilik.',
       short: 'Villa, homestay, dan kabin di Cikole. Booking langsung ke pemilik.',
     } satisfies Short,
     cta: 'Cek Tanggal & Booking',
@@ -34,12 +38,21 @@ export const home = {
   about: { eyebrow: 'Tentang Singgah' },
   units: {
     eyebrow: 'Unit',
-    title: 'Pilih tempat singgahmu.',
+    title: 'Pilih tempat singgah',
+    lead: 'Satu lahan, tiga suasana. Semua unit dikelola langsung oleh pemilik.',
+    detail: 'Detail unit',
+    book: 'Cek tanggal',
     more: 'Detail dan harga lengkap',
     from: 'mulai',
   },
+  statement: {
+    lines: ['Pagi berkabut,', 'malam di depan api.'],
+    link: 'Lihat galeri',
+    photo: photos.cta,
+  },
   gallery: {
     eyebrow: 'Galeri',
+    heading: 'Galeri',
     title: 'Pagi berkabut, malam di depan api.',
     cta: 'Cek tanggal kosong',
     /** Kolase desktop: posisi dalam persen lebar dan piksel dari atas. `hp: true` tampil di grid HP. */
@@ -62,6 +75,7 @@ export const home = {
     }[],
   },
   reviews: {
+    heading: 'Kata tamu',
     eyebrow: 'Ulasan',
     title: { text: 'Kata mereka yang sudah singgah.', short: 'Kata tamu.' } satisfies Short,
     ratingSuffix: { text: `dari ${site.rating.count} ulasan ${site.rating.source}`, short: `${site.rating.count} ulasan` } satisfies Short,
@@ -81,8 +95,17 @@ export const home = {
       { title: 'Aturan dan FAQ', desc: { text: 'Check-in 14.00, DP 50%, jam tenang 22.00.' }, href: '/info#aturan' },
     ] satisfies { title: string; desc: Short; href: string }[],
   },
+  faqHome: { heading: 'Sebelum datang', lead: 'Pertanyaan lain langsung ke WhatsApp.', more: 'Semua info menginap' },
+  booking: {
+    label: 'Permintaan booking',
+    unit: 'Unit',
+    weekday: 'Weekday',
+    weekend: 'Weekend',
+    perNight: 'per malam',
+    pick: 'Pilih tanggal & lihat total',
+  },
   cta: {
-    title: { text: 'Akhir pekan cepat penuh. Kunci tanggalmu.', short: 'Akhir pekan cepat penuh.' } satisfies Short,
+    title: { text: 'Akhir pekan cepat penuh.', short: 'Akhir pekan cepat penuh.' } satisfies Short,
     lead: 'Cek tanggal, lihat totalnya, bayar DP. Selesai.',
     photo: photos.cta,
   },

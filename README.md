@@ -4,7 +4,9 @@ Tema landing page villa, homestay, dan glamping untuk showcase All Fill Dev. Boo
 
 ## Stack
 
-Next.js 15.5 (App Router, SSG), React 19, TypeScript 5.9, Tailwind CSS 4, pnpm 10, Vitest.
+Next.js 15.5 (App Router, SSG), React 19, TypeScript 5.9, Tailwind CSS 4, pnpm 10, Vitest. Font self-host DM Sans dan DM Mono (`src/fonts`).
+
+Gaya: tajam tanpa sudut membulat (aturan global di `globals.css`), putih, tinta #141414, aksen hijau pinus #1E3A2F, label mono uppercase. Animasi CSS ringan: clip reveal hero, baris unit melebar, band foto zoom saat scroll, slider galeri.
 
 ## Jalankan
 
@@ -21,7 +23,7 @@ pnpm icons      # bangkitkan ulang src/app/icon.png dan apple-icon.png dari logo
 
 | Route   | Isi                                                                     |
 | ------- | ----------------------------------------------------------------------- |
-| `/`     | Beranda: hero video (atau slideshow), tentang, unit, galeri, ulasan, info penting, CTA   |
+| `/`     | Beranda (versi Ruang): hero split + bar booking, unit bernomor, band foto, slider galeri, ulasan, FAQ, form tanya tanggal ke WhatsApp |
 | `/unit` | Unit dan harga: tiga unit, tabel harga, CTA                             |
 | `/info` | Info menginap: fasilitas, lokasi, cara booking, aturan, FAQ, CTA        |
 | `#booking`, `#booking-pinus`, `#booking-teras`, `#booking-kabut` | Membuka modal kalender di halaman mana pun |
@@ -36,7 +38,7 @@ Semua teks yang tampil ada di `src/content`. Komponen section tidak berisi teks 
 | `units.ts`    | Tiga unit: nama, tipe, deskripsi, kapasitas, default tamu, harga, fasilitas, parkir, foto            |
 | `booking.ts`  | Jam check-in/out, malam weekend, musim ramai, minimal malam, tamu tambahan, DP, potongan, tanggal penuh |
 | `holidays.ts` | Libur nasional (harga weekend + titik merah di kalender)                                             |
-| `home.ts`     | Teks section Beranda, mode latar hero (video atau slideshow), gambar slideshow, posisi kolase galeri, kartu info penting                                       |
+| `home.ts`     | Teks section Beranda: foto hero (`hero.main`, `hero.inset`), band (`statement`), urutan foto galeri (`gallery.items`), FAQ Beranda, form booking |
 | `info.ts`     | Fasilitas, lokasi, wisata terdekat, Google Maps (`location.map.query`: nama tempat, alamat, atau "lat,lng"), langkah booking, aturan menginap |
 | `faq.ts`      | Pertanyaan dan jawaban                                                                               |
 | `pages.ts`    | Pembuka, catatan harga, dan CTA halaman Unit dan Info                                                |
@@ -50,7 +52,7 @@ Harga ditulis satu kali di `units.ts` dan dipakai di kartu Beranda, halaman Unit
 
 Ubah `site.theme` lalu build ulang. `aksen`, `utama`, dan `latar` berupa hex; `gaya` `solid` atau `kaca`; `teks` (teks di atas aksen) `putih`, `gelap`, atau `otomatis`. Warna turunan (hover, harga weekend di kalender, latar footer, dan lain-lain) dihitung otomatis di `src/lib/theme.ts` dengan pengecekan kontras WCAG.
 
-Catatan: dengan aksen #00AEEF, teks putih di atas aksen kontrasnya 2,53:1 (di bawah WCAG AA). `teks: 'gelap'` memberi 7,06:1.
+Aksen saat ini #1E3A2F dengan teks putih (kontras di atas 11:1).
 
 ### Klien asli (mematikan mode demo)
 

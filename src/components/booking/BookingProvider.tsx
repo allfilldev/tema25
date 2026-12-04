@@ -19,9 +19,11 @@ type Ctx = {
   isOpen: boolean
   /** Unit yang diminta saat membuka; null = pertahankan pilihan sebelumnya. */
   requestedUnit: UnitId | null
+  /** Jumlah tamu dari bar booking Beranda; null = pakai default unit. */
+  requestedGuests: number | null
   /** Bertambah setiap kali modal dibuka, supaya kalender bisa menerapkan `requestedUnit`. */
   openSeq: number
-  open: (unit: UnitId | null, opener?: HTMLElement | null) => void
+  open: (unit: UnitId | null, opener?: HTMLElement | null, guests?: number) => void
   close: () => void
   menuOpen: boolean
   setMenuOpen: (v: boolean) => void
@@ -39,14 +41,16 @@ export function useBooking(): Ctx {
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = useState(false)
   const [requestedUnit, setRequestedUnit] = useState<UnitId | null>(null)
+  const [requestedGuests, setRequestedGuests] = useState<number | null>(null)
   const [openSeq, setOpenSeq] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   /** Dibuka lewat pushState (tutup memakai history.back) atau dari URL langsung (tutup memakai replaceState). */
   const viaPush = useRef(false)
   const opener = useRef<HTMLElement | null>(null)
 
-  const show = useCallback((unit: UnitId | null) => {
+  const show = useCallback((unit: UnitId | null, guests: number | null = null) => {
     setRequestedUnit(unit)
+    setRequestedGuests(guests)
     setOpenSeq((n) => n + 1)
     setOpen(true)
   }, [])
@@ -58,14 +62,14 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const open = useCallback(
-    (unit: UnitId | null, el?: HTMLElement | null) => {
+    (unit: UnitId | null, el?: HTMLElement | null, guests?: number) => {
       opener.current = el ?? (document.activeElement as HTMLElement | null)
       const hash = unit ? `#booking-${unit}` : '#booking'
       if (window.location.hash !== hash) {
         window.history.pushState({ singgahBooking: true }, '', hash)
         viaPush.current = true
       }
-      show(unit)
+      show(unit, guests ?? null)
     },
     [show],
   )
@@ -107,8 +111,8 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   }, [show, restoreFocus])
 
   const value = useMemo(
-    () => ({ isOpen, requestedUnit, openSeq, open, close, menuOpen, setMenuOpen }),
-    [isOpen, requestedUnit, openSeq, open, close, menuOpen],
+    () => ({ isOpen, requestedUnit, requestedGuests, openSeq, open, close, menuOpen, setMenuOpen }),
+    [isOpen, requestedUnit, requestedGuests, openSeq, open, close, menuOpen],
   )
   return <BookingContext.Provider value={value}>{children}</BookingContext.Provider>
 }

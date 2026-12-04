@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { booking } from '@/content/booking'
 import { holidays } from '@/content/holidays'
 import { site } from '@/content/site'
@@ -27,16 +27,21 @@ export function useBookingState(initialUnit: UnitId) {
     [unitId, today, h.lastDay],
   )
 
-  /** Ganti unit: tanggal dipertahankan, tamu kembali ke default unit itu. */
-  const selectUnit = useCallback((id: UnitId) => {
-    setUnitId((prev) => {
-      if (prev !== id) {
-        const u = unitById(id)
-        setAdults(u.defaultGuests.adults)
-        setKids(u.defaultGuests.kids)
-      }
-      return id
-    })
+  const unitRef = useRef<UnitId>(initialUnit)
+
+  /** Ganti unit: tanggal dipertahankan, tamu kembali ke default unit itu, kecuali `guests` diisi (dewasa, anak 0). */
+  const selectUnit = useCallback((id: UnitId, guests?: number | null) => {
+    if (unitRef.current !== id) {
+      unitRef.current = id
+      setUnitId(id)
+      const u = unitById(id)
+      setAdults(u.defaultGuests.adults)
+      setKids(u.defaultGuests.kids)
+    }
+    if (guests) {
+      setAdults(guests)
+      setKids(0)
+    }
   }, [])
 
   const pick = useCallback(

@@ -10,9 +10,9 @@ export const site = {
   description: 'Villa, homestay, dan kabin di Cikole, Lembang. Booking langsung ke pemilik, tanpa biaya aplikasi.',
   /** Ganti warna di sini, lalu build ulang. Warna turunan dihitung otomatis (src/lib/theme.ts). */
   theme: {
-    aksen: '#00AEEF',
-    utama: '#0E2A22',
-    latar: '#F3F5F7',
+    aksen: '#1E3A2F',
+    utama: '#141414',
+    latar: '#F2F2F2',
     gaya: 'solid',
     teks: 'putih',
   } satisfies ThemeInput as ThemeInput,
@@ -31,7 +31,7 @@ export const site = {
     'Tiga unit kecil di Cikole, Lembang. Jauh dari ramai, dekat ke Tangkuban Parahu, dan bisa di-booking langsung ke pemilik.',
   stats: [
     { value: '3', unit: 'unit', label: 'Villa, homestay, dan kabin di satu lahan.' },
-    { value: '15', unit: 'tamu', label: 'Kapasitas terbesar, di Villa Pinus.' },
+    { value: '12', unit: 'tamu', label: 'Kapasitas normal Villa Pinus, maksimal 15.' },
     { value: '±17', unit: '°C', label: 'Udara pagi di Cikole.' },
   ],
   /** Pita marquee hero. Item dengan `hp: false` tidak tampil di HP (sesuai artboard HP). */

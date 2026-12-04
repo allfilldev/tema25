@@ -1,6 +1,7 @@
 /** Label UI umum, menu, footer, kalender, dan SEO. */
 export const ui = {
   cta: 'Cek Tanggal & Booking',
+  ctaShort: 'Cek tanggal',
   askWa: 'Tanya via WhatsApp',
   homeAria: 'Singgah, ke beranda',
   logoAria: 'Logo All Fill Dev',
@@ -14,6 +15,12 @@ export const ui = {
     follow: 'Ikuti kami',
     instagram: 'Instagram',
     whatsapp: 'WhatsApp',
+    top: [
+      { label: 'Unit', href: '/unit' },
+      { label: 'Galeri', href: '/#galeri' },
+      { label: 'Ulasan', href: '/#ulasan' },
+      { label: 'Info', href: '/info' },
+    ],
     main: [
       { label: 'Unit', href: '/unit', countUnits: true },
       { label: 'Harga', href: '/unit#harga' },

@@ -9,7 +9,7 @@ import { Reveal } from '@/components/Reveal'
 import { ShowcaseCTA } from '@/components/ShowcaseCTA'
 import { site } from '@/content/site'
 import { seo } from '@/content/ui'
-import { inter, plusJakarta } from '@/fonts'
+import { dmMono, dmSans } from '@/fonts'
 import { lodgingJsonLd } from '@/lib/schema'
 import { themeStyle } from '@/lib/theme'
 import './globals.css'
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="id"
-      className={`${plusJakarta.variable} ${inter.variable}`}
+      className={`${dmSans.variable} ${dmMono.variable}`}
       style={themeStyle(site.theme) as React.CSSProperties}
       suppressHydrationWarning
     >
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh overflow-x-clip">
         <BookingProvider>
           <Header />
-          <main id="konten">{children}</main>
+          <main id="konten" className="pt-16 lg:pt-20">{children}</main>
           <Footer />
           <BottomBar />
           <ShowcaseCTA />

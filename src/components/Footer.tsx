@@ -6,41 +6,41 @@ import { generalWaUrl } from '@/lib/whatsapp'
 import { BookingLink } from './booking/BookingLink'
 import { Logo } from './Logo'
 
-const linkCls = 'text-us no-underline transition-colors hover:text-white'
+const linkCls = 'text-white/70 no-underline transition-colors hover:text-white'
 
-/** Footer: brand, Unit, Info, Kontak, wordmark dekoratif, baris copyright (PRD 3.1). */
+/** Footer hitam: brand, Unit, Info, Kontak, wordmark, baris copyright. */
 export function Footer() {
   return (
-    <footer data-tone="dark" className="w-full bg-u2 font-sans text-us">
-      <div className="mx-auto box-border flex max-w-[1280px] flex-col gap-8 px-5 pt-12 pb-6 sm:px-8 lg:gap-12 lg:pt-16 lg:pb-7">
-        <div className="flex flex-wrap gap-x-6 gap-y-7 lg:gap-x-14 lg:gap-y-10">
-          <div className="flex flex-[1.4_1_300px] flex-col gap-[18px]">
-            <div className="flex items-center gap-3.5">
-              <Logo className="h-11 w-[62px] text-ac" />
-              <span className="font-display text-[26px] font-extrabold tracking-[-0.03em] text-white">{site.name}</span>
+    <footer data-tone="dark" className="w-full bg-ink font-sans text-white/70">
+      <div className="mx-auto box-border flex max-w-[1440px] flex-col gap-10 px-5 pt-14 pb-6 sm:px-8 lg:gap-16 lg:px-12 lg:pt-20 lg:pb-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.6fr_1fr_1fr_1.6fr] lg:gap-x-12">
+          <div className="col-span-2 flex flex-col gap-5 lg:col-span-1">
+            <div className="flex items-center gap-3">
+              <Logo className="h-8 w-11 text-white" />
+              <span className="text-[24px] font-medium tracking-[-0.03em] text-white">{site.name}</span>
             </div>
-            <p className="m-0 max-w-[360px] text-[15px] leading-[1.6]">{site.description}</p>
-            <BookingLink className="btn min-h-[46px] self-start px-5 text-[15px]">{ui.cta}</BookingLink>
+            <p className="m-0 max-w-[340px] text-[15px] leading-[1.6]">{site.description}</p>
+            <BookingLink className="btn min-h-12 self-start bg-white! px-5 text-sm text-ink!">{ui.cta}</BookingLink>
           </div>
-          <nav aria-label={ui.footer.unit} className="flex flex-[1_1_130px] flex-col gap-3 text-[15px] lg:flex-[1_1_160px]">
-            <span className="font-bold text-white">{ui.footer.unit}</span>
+          <nav aria-label={ui.footer.unit} className="flex flex-col gap-3 text-[15px]">
+            <span className="mono mb-1 text-white/45">{ui.footer.unit}</span>
             {units.map((u) => (
               <Link key={u.id} href={`/unit#${u.slug}`} className={linkCls}>
                 {u.name}
               </Link>
             ))}
           </nav>
-          <nav aria-label={ui.footer.info} className="flex flex-[1_1_130px] flex-col gap-3 text-[15px] lg:flex-[1_1_160px]">
-            <span className="font-bold text-white">{ui.footer.info}</span>
+          <nav aria-label={ui.footer.info} className="flex flex-col gap-3 text-[15px]">
+            <span className="mono mb-1 text-white/45">{ui.footer.info}</span>
             {ui.footer.infoLinks.map((l) => (
               <Link key={l.href} href={l.href} className={linkCls}>
                 {l.label}
               </Link>
             ))}
           </nav>
-          <div className="flex flex-[1.6_1_300px] flex-col gap-3 text-[15px] leading-normal">
-            <span className="font-bold text-white">{ui.footer.contact}</span>
-            <a href={generalWaUrl(site)} target="_blank" rel="noopener noreferrer" className="font-semibold text-white no-underline hover:underline">
+          <div className="col-span-2 flex flex-col gap-3 text-[15px] leading-normal lg:col-span-1">
+            <span className="mono mb-1 text-white/45">{ui.footer.contact}</span>
+            <a href={generalWaUrl(site)} target="_blank" rel="noopener noreferrer" className="text-white no-underline hover:underline">
               {ui.footer.whatsappPrefix} {site.contact.whatsappDisplay}
             </a>
             <a href={`mailto:${site.contact.email}`} className={linkCls}>
@@ -57,11 +57,11 @@ export function Footer() {
         </div>
         <div
           aria-hidden="true"
-          className="-mb-4 overflow-hidden pb-[0.06em] font-display text-[clamp(72px,22vw,300px)] leading-[0.8] font-extrabold tracking-[0.01em] whitespace-nowrap text-white"
+          className="-mb-3 overflow-hidden pb-[0.04em] text-[clamp(72px,21vw,320px)] leading-[0.8] font-medium tracking-[-0.05em] whitespace-nowrap text-white"
         >
           {site.name}
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-ul pt-[22px] text-[13px] text-ud">
+        <div className="mono flex flex-wrap justify-between gap-3 border-t border-white/15 pt-5 text-[11px] text-white/45">
           <span>
             © {site.copyrightYear} {site.name}. {site.showcase.note}
           </span>
