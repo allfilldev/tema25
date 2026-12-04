@@ -669,7 +669,8 @@ html.js .sc-f.is-anim {
       transform: scale(1);
     }
   }
-  .band-zoom img {
+  .band-zoom img,
+  .band-zoom video {
     animation: band-zoom linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 70%;
@@ -807,7 +808,8 @@ details[open] .faq-icon::before {
   .hero-wipe img,
   .hero-line > span,
   .fade-late,
-  .band-zoom img {
+  .band-zoom img,
+  .band-zoom video {
     animation: none !important;
   }
   .urow-img,
